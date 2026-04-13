@@ -8,6 +8,8 @@
 .app {
   max-width: 1000px;
   margin: 150px auto;
+  display: flex;
+  gap: 35px;
 }
 
 .sidebar {
@@ -20,7 +22,6 @@
   align-self: flex-end;
   margin-top: 1.5rem;
 }
-
 
 .friends {
   display: flex;
@@ -67,10 +68,31 @@
   row-gap: 12px;
 }
 
-
-
 .add-friend-form button {
   grid-column: 2;
+}
+
+/* SPLIT BILL */
+.split-bill-form {
+  padding: 24px;
+  border-radius: 8px;
+  background-color: #fff4e6;
+}
+
+.split-bill-form h2 {
+  margin-bottom: 2rem;
+}
+
+.split-bill-form form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 15px;
+  align-items: center;
+}
+
+.split-bill-form select {
+  margin-right: auto;
+  border-color: #ffa94d;
 }
 
 /* ************* */
@@ -88,6 +110,15 @@ input {
   padding: 12px;
   text-align: center;
   border: 1px solid #ffa94d;
+  border-radius: 4px;
+  outline-color: #ffa94d
+}
+
+select {
+  padding: 6px 10px;
+  border-radius: 4px;
+   border: 1px solid #ffa94d;
+  outline-color: #ffa94d
 }
 
 .debit {
