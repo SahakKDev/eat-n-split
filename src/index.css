@@ -128,3 +128,7 @@ select {
 .credit {
   color: #66a80f;
 }
+
+.disabled {
+  cursor: not-allowed;
+}

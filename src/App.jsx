@@ -58,6 +58,26 @@ function App() {
     });
   }
 
+  function onBillSplit(friendId, bill) {
+    setFriends((prev) => {
+      const friendIndex = prev.findIndex((friend) => friend.id === friendId);
+
+      if (friendIndex === -1) {
+        return prev;
+      }
+
+      return prev.map((friend, index) => {
+        if (index === friendIndex) {
+          return { ...friend, balance: friend.balance + bill };
+        }
+
+        return friend;
+      });
+    });
+
+    setSelectedFriend(null);
+  }
+
   return (
     <div className='app'>
       <div className='sidebar'>
@@ -72,7 +92,9 @@ function App() {
         </Button>
       </div>
 
-      {selectedFriend && <SplitBillForm friend={selectedFriend} />}
+      {selectedFriend && (
+        <SplitBillForm friend={selectedFriend} onBillSplit={onBillSplit} />
+      )}
     </div>
   );
 }
