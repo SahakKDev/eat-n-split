@@ -3,7 +3,7 @@ import Button from './Button';
 export default function Friend({ friend, onSelect, selectedFriendId }) {
   return (
     <li className='friend'>
-      <img src={`https://i.pravatar.cc/48?u=${friend.id}`} alt='avatar' />
+      <img src={friend.imageUrl} alt='avatar' />
       <h3>{friend.name}</h3>
 
       {friend.balance < 0 && (

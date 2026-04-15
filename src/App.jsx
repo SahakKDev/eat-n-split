@@ -8,18 +8,21 @@ import SplitBillForm from './components/SplitBillForm';
 
 const INITIAL_FRIENDS = [
   {
-    id: crypto.randomUUID(),
+    id: '9eeb8d8e-6577-44a4-b3e6-ae73ab4ef6fd',
     name: 'Clark',
+    imageUrl: 'https://i.pravatar.cc/48?u=9eeb8d8e-6577-44a4-b3e6-ae73ab4ef6fd',
     balance: -7,
   },
   {
-    id: crypto.randomUUID(),
+    id: '3ec3c6cc-7669-43fc-98f4-f09eb0a68278',
     name: 'Sarah',
+    imageUrl: 'https://i.pravatar.cc/48?u=3ec3c6cc-7669-43fc-98f4-f09eb0a68278',
     balance: 20,
   },
   {
-    id: crypto.randomUUID(),
+    id: '76a9bbde-00bd-48db-9faf-a239451e8a97',
     name: 'Anthony',
+    imageUrl: 'https://i.pravatar.cc/48?u=76a9bbde-00bd-48db-9faf-a239451e8a97',
     balance: 0,
   },
 ];
@@ -28,6 +31,16 @@ function App() {
   const [showAddFriend, setShowAddFriend] = useState(false);
   const [friends, setFriends] = useState(INITIAL_FRIENDS);
   const [selectedFriend, setSelectedFriend] = useState(null);
+
+  function onAddFriend(name, imageUrl) {
+    const id = crypto.randomUUID();
+    setFriends((prev) => [
+      ...prev,
+      { id, name, imageUrl: `${imageUrl}${crypto.randomUUID()}`, balance: 0 },
+    ]);
+
+    setShowAddFriend(false);
+  }
 
   function toggleAddFriend() {
     setShowAddFriend((prev) => !prev);
@@ -53,7 +66,7 @@ function App() {
           selectedFriendId={selectedFriend?.id}
           onSelectFriend={onSelectFriend}
         />
-        {showAddFriend && <AddFriend />}
+        {showAddFriend && <AddFriend onAddFriend={onAddFriend} />}
         <Button onClick={toggleAddFriend}>
           {showAddFriend ? 'Close' : 'Add friend'}
         </Button>
