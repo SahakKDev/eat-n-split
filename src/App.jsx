@@ -93,7 +93,7 @@ function App() {
       </div>
 
       {selectedFriend && (
-        <SplitBillForm friend={selectedFriend} onBillSplit={onBillSplit} />
+        <SplitBillForm key={selectedFriend.id} friend={selectedFriend} onBillSplit={onBillSplit} />
       )}
     </div>
   );
